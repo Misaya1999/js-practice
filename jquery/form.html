@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style type="text/css">
+        h3{
+            margin: 0;
+            padding-top: 10px;
+        }
+        button{
+            display: block;
+            margin-top: 10px;
+        }
+        p{
+            color: white;
+            background-color: red;
+            padding: 10px;
+            display: inline-block;
+            font-weight: bold;
+        }
+        #hide{
+            display: none;
+        }
+        #show{
+            display: inline-block;
+        }
+    </style>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    
+    <script>
+        $(document).ready(function(){
+            $("form").submit(function(){
+                
+                var getData1 = $(".username").val(); //lấy giá trị từ ô input để xử lý
+                var getData2 = $(".password").val();
+
+                if (getData1 == "" && getData2 == "") {        //nếu input trống
+                    $("p").hide();
+                    $("p.error").show();
+                    $("p.error").text("Vui lòng nhập tài khoản và mật khẩu");
+                } 
+                else if (getData1 == ""){
+                    $("p").hide();
+                    $("p.error1").show();
+                    $("p.error1").text("Vui lòng nhập tài khoản ");
+                }
+                else if (getData2 == ""){
+                    $("p").hide();
+                    $("p.error2").show();
+                    $("p.error2").text("Vui lòng nhập mật khẩu ");
+                }
+                else{
+                    return true;
+                }
+                
+                return false;
+            })
+        })
+
+    </script>   
+
+    <h1>Youtube</h1>
+    <h2>Nhập tài khoản và mật khẩu</h2>
+    <form action="https://www.youtube.com/">    <!--Khi hàm form được kích hoạt sẽ thực hiện action-->
+
+        <h3>Tài khoản</h3>
+        <input type="text" value="" class="username"> 
+
+        <h3>Mật khẩu</h3>
+        <input type="text" value="" class="password"> 
+
+        <button type="submit">Đăng nhập</button>
+
+        <p class="error" id="hide"></p>
+        <p class="error1"id="hide"></p>    
+        <p class="error2"id="hide"></p>      
+
+    </form>
+
+</head>
+
+<body>   
+    
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Object Array Example</title>
+</head> 
+<body>
+    <script type="text/javascript">
+
+    let arr = [
+        {id: 'john', name: "John Smith", age: 20},
+        {id: 'ann', name: "Ann Smith", age: 24},
+        {id: 'pete', name: "Pete Peterson", age: 31},
+    ]
+
+    var users = arr.map(function(item){  
+        return item.id;
+    })
+    console.log(users)
+
+        //arr.reduce(function(acc, item){ ... }, {})
+        //reduce là hàm lặp qua từng phần tử trong mảng và trả về một giá trị duy nhất
+        // acc là giá trị trả về của hàm reduce, item là phần tử hiện tại trong mảng
+        // acc là một đối tượng rỗng, item là một đối tượng trong mảng arr
+        // acc[item.id] = item;   
+        //item.id là key của đối tượng, item là value của đối tượng
+        // {} là giá trị khởi tạo của acc, ở đây là một đối tượng rỗng
+    var obj = arr.reduce(function(acc, item){   
+        acc[item.id] = item;
+        return acc;
+    }, {})
+    console.log(obj)
+
+
+let objCha = {
+    bao1: {
+        xx: 'baovic',
+        yy: 'baovic@gmail.com'
+    },
+    bao2: {
+        xx: 'baovic2',
+        yy: 'baovic@gmail.com2'
+    },
+    bao3: {
+        xx: 'baovic3',
+        yy: 'baovic@gmail.com3'
+    },
+    bao4: {
+        xx: 'baovic4',
+        yy: 'baovic@gmail.com4'
+    }
+};
+
+let keys = Object.keys(objCha);
+
+keys.forEach(function(key) {        //lặp qua từng key trong object cha
+    let value = objCha[key].xx;     //value = bao1.xx, bao2.xx, bao3.xx, bao4.xx = 'baovic', 'baovic2', 'baovic3', 'baovic4'
+    console.log(key + ' - ' + value);
+});
+
+// Rút gọn của phần trên:
+// Object.keys(objCha).forEach(function(key){ console.log(key + ' - ' + objCha[key].xx) })
+
+    </script>
+</body>
+</html>

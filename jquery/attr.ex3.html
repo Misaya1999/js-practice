@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>this</title>
+</head>
+    <style type="text/css">
+        .hide {
+        display: none;
+        }
+        .show {
+        display: block;
+        }
+        ul li {
+            display: inline-block;
+            margin: 0 10px;
+            padding: 10px;
+            color: white;
+            background-color: red;
+        }
+        img{
+            width: 300px;
+        }
+    </style>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+
+    <script>
+        $(document).ready(function(){
+
+            $("ul li").click(function(){
+                var target = $(this).attr("id");
+                $("img").addClass("hide").removeClass("show");      //ẩn hết hình ảnh bằng cách thêm class hide, bỏ class show
+                $("img#" + target).removeClass("hide").addClass("show");    //hiện hình ảnh đã target vào theo id
+            })
+        })
+    </script>
+
+    <div class="demo">
+        <ul>
+            <li id="tintuc">tin tức</li>
+            <li id="bongda">bóng đá</li>
+            <li id="thoitrang">thời trang</li>
+        </ul>
+        
+        <img id="tintuc" class="hide" src="https://png.pngtree.com/png-clipart/20230315/original/pngtree-news-vector-icon-design-illustration-png-image_8989607.png">
+        <img id="bongda" class="hide" src="https://cdn.pixabay.com/photo/2016/05/27/14/33/football-1419954_640.jpg">
+        <img id="thoitrang" class="hide" src="https://media.istockphoto.com/photos/mens-clothes-picture-id617757034?k=6&m=617757034&s=170667a&w=0&h=N_De695q6_rkBq0PZO4l5pHYi0uOa1S8uKFa9JT8Egk=">
+            
+    </div>
+</head>

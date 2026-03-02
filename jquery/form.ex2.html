@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập</title>
+</head>
+<body>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    
+    <script>
+        $(document).ready(function(){
+
+            var useNameData = "";
+            var passWordData = "";
+
+            $(".form1").submit(function(){
+
+                event.preventDefault();     //Ngăn trang web tự động reload
+
+                var getData1 = $(".useName").val();
+                var getData2 = $(".passWord").val();
+
+                if(getData1 == ""){
+                    $(".error1").show();
+                    $(".error1").text("Vui lòng nhập tài khoản")
+                }
+                else{
+                    $(".error1").hide();
+                    useNameData = getData1;
+                }
+                if(getData2 == ""){
+                    $(".error2").show();
+                    $(".error2").text("Vui lòng nhập mật khẩu")
+                }
+                else{
+                    $(".error2").hide();
+                    passWordData = getData2;
+                }
+                if(getData1 != 0 && getData2 != 0){
+                    alert("Bạn đã đăng nhập thành công")
+                    return true;
+                }
+
+                return false;
+            })
+            
+            $(".form2").submit(function(){
+
+                event.preventDefault();     //Ngăn trang web tự động reload
+
+                $(".useNameOutput").text("Tài khoản: " + useNameData);
+
+                $(".passWordOutput").text("Mật khẩu: " + passWordData);
+
+                return false;
+            })
+        })
+    </script>
+
+    <div class="menu">
+
+        <div class="head">
+            <h1>Đăng nhập</h1>
+        </div>
+
+        <div class="body">
+
+            <form class="form1" action="">
+
+                <h2>Tài khoản</h2>
+                <input class="useName" type="text">
+                <p class="error1" style="background-color: red; color: white;"></p>
+
+                <h2>Mật khẩu</h2>
+                <input class="passWord" type="text"> 
+                <p class="error2" style="background-color: red; color: white;"></p>
+
+                <button type="submit">Nhập</button>
+                
+            </form>
+
+            <form class="form2" action="" >
+                
+                <h3>Thông tin đăng nhập</h3>
+                <p class="useNameOutput">Tài khoản: </p>
+                <p class="passWordOutput">Mật khẩu: </p>
+
+                <button type="submit">Xem thông tin</button>
+            </form>
+        </div>  
+    </div>
+    </div>
+
+    <style>
+
+    </style>
+
+</body>
+</html>

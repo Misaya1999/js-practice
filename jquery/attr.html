@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>jquery</title>
+        <style type="text/css">
+            .hide{
+                display: none;
+            }
+
+        </style>
+    </head>
+    <body>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+      
+    <script>
+        $(document).ready(function(){
+
+            //Tạo nút lấy link và đổi link
+            //Đang hiện youtube thì bấm lấy link sẽ hiện link youtube
+            //bấm đổi link sẽ hiện chữ google, ẩn chữ youtube và thay thành link google
+            //Lặp lại như vậy
+
+            $(".google").addClass("hide");    //Ẩn chữ google
+
+            $(".test1").click(function(){ 
+                var link = $(".youtube").attr("href");      // Lấy link hiện tại của YouTube
+                alert (link);
+            })
+
+            $(".test2").click(function(){   //Khi bấm Đổi link thì hiện chữ google, xóa chữ youtube và ngược lại
+
+                var youtubeLink = $(".youtube").attr("href"); // Lấy link hiện tại của YouTube
+                var googleLink = $(".google").attr("href"); // Lấy link hiện tại của Google
+
+                $(".youtube, .google").toggleClass("hide");     //Đổi hiển thị của chữ google và youtube
+
+                // Hoán đổi link giữa YouTube và Google
+                $(".youtube").attr("href", googleLink);
+                $(".google").attr("href", youtubeLink);
+                
+            })
+        })
+
+        $(document).ready(function(){
+            var img1 = $(".hinhanh1").attr("src");
+            var img2 = $(".hinhanh2").attr("src");
+
+            $(".thaydoihinhanh").click(function(){
+
+                var currentImg = $(".hinhanh2").attr("src");    //Lấy thuộc tính (src/class/id/style...) của nút vừa bấm
+                
+                if (currentImg === img1) {        
+                $(".hinhanh2").attr("src", img2);   //thay đổi scr mặc định thành src ở trên
+                } 
+                else {
+                $(".hinhanh2").attr("src", img1); 
+                }
+            })
+        })
+
+    </script>
+
+    <a class="youtube" href="https://www.youtube.com/">Youtube</a>
+    <a class="google" href="https://www.google.com/">Google</a>
+
+    <button class="test1">Lấy link</button>
+    <button class="test2">Đổi link</button>
+
+    <img class="hinhanh1" style="height: 200px;" src="https://poodlefamily.com/wp-content/uploads/2020/11/toy-poodle.png" alt="đây là hình 1">
+    <img class="hinhanh2" style="height: 200px;" src="" alt="đây là hình 2">
+    <button class="thaydoihinhanh">Click</button>
+
+    </body>
+</html>

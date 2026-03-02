@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>index6</title>
+    </head>
+    <body>
+        <script>
+        
+        var obj6 = localStorage.getItem("demo5")   //lấy dữ liệu từ localStorage với key là "demo5" từ index5
+
+        if(obj6){         // chuyển đổi string thành object
+            obj6 = JSON.parse(obj6)
+            console.log(obj6)
+        }
+
+        for(var i = 0; i < 10; i++){
+            console.log(obj6[9])   
+        }
+
+        let obj6new = {};       //tạo oject với value > 5
+
+        for(var i = 0; i < 10; i++){
+            if(obj6[i] > 5){
+                obj6new.push(obj6[i])   
+            }   
+        }
+
+        console.log(obj6new)  
+
+        var obj7 = JSON.stringify(obj6new)         // chuyển đổi array thành string
+        localStorage.setItem("demo6", obj7)      // lưu vào localStorage với key là "demo6"
+
+
+        </script>
+    </body>
+</html>

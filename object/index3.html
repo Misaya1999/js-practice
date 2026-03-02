@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>index3</title>
+    </head>
+    <body>
+        <script>
+        var obj3 = localStorage.getItem("demo2")   //lấy dữ liệu từ localStorage với key là "demo2" từ index2
+
+        if(obj3){         // chuyển đổi string thành object
+            obj3 = JSON.parse(obj3)
+            console.log(obj3)
+        }
+
+        Object.values(obj3).map(function(value, index){   //lấy value của obj3
+            console.log(value)   //in ra value của obj3
+        })
+
+        Object.keys(obj3).map(function(key, index){   //lấy value của obj3
+            console.log(key)   //in ra value của obj3
+        })
+        
+        delete obj3.age;   //xóa thuộc tính age trong obj3: delete object.key
+
+        var obj4 = JSON.stringify(obj3)  
+        localStorage.setItem("demo3", obj4)     // lưu vào localStorage với key là "demo3"
+        </script>
+
+    </body>
+</html>

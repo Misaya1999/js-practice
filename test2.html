@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" type="text/css" href="test2.css">
+  <title>Bài tập javascript</title>
+</head>
+<body>
+    <script type="text/javascript">
+
+    function chanle() {
+        var a = parseInt(document.getElementById("chanle").value); //lấy giá trị của a từ hàm input vào
+        if (isNaN(a) || a <= 0){
+            alert ("Nhập một số nguyên dương")
+            return;
+        }
+        if (a % 2 ==0) {
+            if (a>100) {
+                alert (a + " là số chẵn và lớn hơn 100")
+            }
+            else{
+                alert (a + " là số chẵn và nhỏ hơn 100")
+            }
+        }
+        else {
+            if (a>100) {
+                alert (a + " là số lẻ và lớn hơn 100")
+            }
+            else{
+                alert (a + " là số lẻ và nhỏ hơn 100")
+            }
+        } 
+    }
+
+    function namnhuan() {
+        var b = parseInt(document.getElementById("namnhuan").value);
+        if (b <= 0){
+            alert ("Nhập một số nguyên dương")
+            return;
+        }
+        if (b % 2 == 0) {
+            if ((b % 4 == 0 && b % 100 !=0) || (b % 400 == 0)){
+                alert ("Năm " + b + " là năm nhuận và là năm chẵn")
+            }
+            else {
+                alert ("Năm " + b + " là năm không nhuận và là năm chẵn")
+            }
+        }
+        else {
+            if ((b % 4 == 0 && b % 100 !=0) || (b % 400 == 0)){
+                alert ("Năm " + b + " là năm nhuận và là năm lẻ")
+            }
+            else {
+                alert ("Năm " + b + " là năm không nhuận và là năm lẻ")
+            }
+        }
+    }
+    
+    function color() {
+        var c = document.getElementById("color").value;
+        if (c == "red") {
+            alert ("red là màu đỏ")
+            return;
+        }
+        if (c == "yellow") {
+            alert ("yellow là màu vàng")
+            return;
+        }
+        if (c == "green") {
+            alert ("green là màu xanh")
+            return;
+        }
+        else{
+            alert ("Nhập red/green/yellow")
+        }
+    }
+    
+    function theki() {
+        var nam = parseInt(document.getElementById("theki").value);
+        var theki;
+        if (nam<= 0) {
+            alert ("Nhập số nguyên dương")
+        }
+        else{
+            theki = Math.ceil(nam/100);         //Làm tròn lên (Math.floor: làm tròn xuống)
+            alert ("Năm " + nam + " thuộc thế kỉ " + theki)
+        }
+    }
+
+    function diemso() {
+        var x = parseInt(document.getElementById("so1").value);      //parseInt để x là biến int (không có thì x là biến string)
+        var y = parseInt(document.getElementById("so2").value);      //parseInt trả về biến NaN trong hàm isNaN nếu không nhập số
+        var z = parseInt(document.getElementById("so3").value);
+        if (x>10 || y>10 || z>10) {
+            alert ("Nhập điểm hợp lệ")
+            return;
+        }
+        if (x == 1 || y == 1 || z == 1) {
+            alert ("Loại")
+            return;
+        }
+        if (x < 5 || y < 5 || z < 5) {
+            alert ("Yếu")
+            return;
+        }
+        avg = (x + y + z) / 3;      //phải dùng parseInt thì hàm avg mới hoạt động đúng
+        if (avg < 7){
+            alert ("Trung bình")
+            return;
+        }
+        if (avg >= 7 && avg <= 8) {
+            alert ("Khá")
+            return;
+        }
+        if (avg > 8) {
+            alert ("Giỏi")
+            return;
+        }
+    }
+
+    
+    var sothu1, sothu2; 
+    function baitap1(){
+        sothu1 = parseInt(document.getElementById("sothu1").value);
+        sothu2 = parseInt(document.getElementById("sothu2").value);
+
+        if (sothu1==sothu2) {
+            alert("Nhập 2 số khác nhau");
+            return;
+        }
+        else{
+            alert("Đã nhận 2 số " + sothu1 + " và " + sothu2);
+        }
+    }
+    function sumNumber(){
+        var sum = 0;
+        for (var i = Math.min(sothu1, sothu2); i <= Math.max(sothu1, sothu2); i++){
+            sum += i;
+        }
+        alert ("Tổng các số từ " + Math.min(sothu1, sothu2) + " đến " + Math.max(sothu1, sothu2) + " bằng: " + sum);
+    }
+    function allNumber(){
+        var result = "Các số từ " + Math.min(sothu1, sothu2) + " đến " + Math.max(sothu1, sothu2) + " gồm: ";
+        for (var i = Math.min(sothu1, sothu2); i <= Math.max(sothu1, sothu2); i++){
+            result += i + " ";
+        }
+        alert (result);
+    }
+    function oddNumber(){
+        var result = "Các số lẻ từ " + Math.min(sothu1, sothu2) + " đến " + Math.max(sothu1, sothu2) + " gồm: ";
+        for (var i = Math.min(sothu1, sothu2); i <= Math.max(sothu1, sothu2); i++){
+            if (i % 2 != 0) {
+                result += i + " ";
+            }
+        }
+        alert (result);
+    }
+    function otherNumber(){   
+        var p = document.getElementById("boiso").value;
+        var count = 0;  //Số bội số lúc đầu là 0
+        var result = "Bội số của " + p + " từ " + Math.min(sothu1, sothu2) + " đến " + Math.max(sothu1, sothu2) + " gồm: ";
+        for (var i = Math.min(sothu1, sothu2); i <= Math.max(sothu1, sothu2); i++){
+            if (i % p == 0) {
+                result += i + " ";
+                count ++;
+            }
+        }
+        if (count > 0) {
+            alert (result);
+        } else {
+            alert ("Không có giá trị nào")
+        }
+    }
+    function otherNumber2(){   
+        var p = document.getElementById("sonhohon").value;
+        var result = "Số nhỏ hơn " + p + " từ " + Math.min(sothu1, sothu2) + " đến " + Math.max(sothu1, sothu2) + " gồm: ";
+        if (p <= Math.min(sothu1, sothu2)) {
+                alert("Nhập số lớn hơn " + Math.min(sothu1, sothu2))
+                return;
+            }
+        for (var i = Math.min(sothu1, sothu2); i <= Math.max(sothu1, sothu2); i++){
+            if (i < p) {
+                result += i + " ";
+            }
+        }
+        alert (result);
+    }
+    
+
+    function compareNumber(){
+        var so1 = parseInt(document.getElementById("so1_1").value);
+        var so2 = parseInt(document.getElementById("so2_1").value);
+        var so3 = parseInt(document.getElementById("so3_1").value);
+        
+        var maxNumber = Math.max(so1,so2,so3);
+        alert(maxNumber + " là số lớn nhất")
+    }
+    </script>
+
+    <div class="javascript">
+        <div class="baitapchanle">
+            <h1>Kiểm tra số chẵn lẻ và so với 100</h1>
+            <h3>Nhập một số:</h3>
+            <input class="chanle1" type="number" id="chanle">         
+            <button class="chanle2" onclick="chanle()">Kiểm tra</button>
+        </div>
+        <div class="baitapnamnhuan">
+            <h1>Kiểm tra năm nhuận và chẵn/lẻ</h1>
+            <h3>Nhập năm: </h3>
+            <input class="namnhuan1" type="number" id="namnhuan">
+            <button class="namnhuan2" onclick="namnhuan()">Kiểm tra</button>
+        </div>
+        <div class="baitapcolor">
+            <h1>Kiểm tra màu</h1>
+            <h3>Nhập màu (red/green/yellow)</h3>
+            <input class="color1" type="text" id="color">
+            <button class="color2" onclick="color()">Kiểm tra</button>
+        </div>
+        <div class="baitaptheki">
+            <h1>Kiểm tra thế kỉ theo năm</h1>
+            <h3>Nhập năm: </h3>
+            <input class="theki1" type="number" id="theki">
+            <button class="theki2" onclick="theki()">Kiểm tra</button>
+        </div>
+        <div class="baitapkiemtra3so">
+            <h1>Kiểm tra điểm số và trung bình cộng</h1>
+            <div class="baitapkiemtra3so_list">
+                <h3>Nhập điểm toán:</h3>
+                <input class="sothu1" type="number" id="so1">
+                <h3>Nhập điểm văn:</h3>
+                <input class="sothu2" type="number" id="so2">
+                <h3>Nhập điểm anh:</h3>
+                <input class="sothu3" type="number" id="so3">
+                <button class="kiemtra3so" onclick="diemso()">Kiểm tra</button>
+            </div>
+        </div>
+        <div class="baitap1">
+            <h1>In ra các số giữa 2 số</h1>
+            <div class="baitap1_list">
+                <h3>Nhập số thứ 1:</h3>
+                <input class="sothu1" type="number" id="sothu1">
+                <h3>Nhập số thứ 2:</h3>
+                <input class="sothu2" type="number" id="sothu2">
+                <button onclick="baitap1()">Lưu số</button>     <!-- Chạy để lưu giá trị trước -->
+            </div>
+            <h2>Chọn cách in: </h2>
+            <button class="sumNumber" onclick="sumNumber()">Tổng các số</button>
+            <button class="allNumber" onclick="allNumber()">Tất cả số</button>
+            <button class="oddNumber" onclick="oddNumber()">Số lẻ</button>
+            <div class="otherNumber">
+                <button onclick="otherNumber()">Bội số của</button>
+                <input class="boiso" type="number" id="boiso">
+            </div>  
+            <div class="otherNumber2">
+                <button onclick="otherNumber2()">Số nhỏ hơn</button>
+                <input class="sonhohon" type="number" id="sonhohon">
+            </div>
+        </div>
+        <div class="compareNumber">
+            <h1>So sánh 3 số</h1>
+            <div class="biggest">
+                <h3>Nhập số thứ 1</h3>
+                <input class="so1" type="number" id="so1_1">              
+                <h3>Nhập số thứ 2</h3>
+                <input class="so2" type="number" id="so2_1">
+                <h3>Nhập số thứ 3</h3>
+                <input class="so3" type="number" id="so3_1">
+                <button onclick="compareNumber()">So sánh</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

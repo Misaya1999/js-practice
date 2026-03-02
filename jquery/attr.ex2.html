@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>this</title>
+    <style>
+        .active{
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+
+    <script>
+    $(document).ready(function(){
+        $("button").click(function(){                  //Tạo hàm xử lý sự kiện khi bấm vào nút
+            var getClass = $(this).attr("class");      //Lấy class của nút vừa bấm
+            $("p#" + getClass).addClass("active");     //Thêm class "active" vào phần tử có id trùng với class của button
+        })
+    })
+
+    </script>
+    <button class="demo">click</button>
+    <p id="demo">Click on this paragraph</p>
+    <p id="demo">Click on this paragraph</p>
+    
+</body>
+
+
+
+
+
+

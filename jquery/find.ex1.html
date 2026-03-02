@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style type="text/css">
+        .demo{
+            background-color: red;
+        }
+        ul {
+            background-color: yellow;
+        }
+        span{
+            background-color: green;
+            display: inline-block;
+            margin: 2px 20px;
+        }
+        .hide{  
+            display: none;
+        }
+        .show{
+            display: inline-block;
+        }
+    </style>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+     
+    <script>
+        $(document).ready(function(){
+
+            $("span").addClass("hide");     //ẩn tất cả span ban đầu
+
+            $("li").click(function(){
+
+                var check = $(this).find("span");   //chọn tất cả span ở menu được click
+                
+                if (check.hasClass("hide")) {       //nếu span bị hide
+                    $("span").addClass("hide").removeClass("show");     //ẩn hết span đang hiện
+                    check.addClass("show").removeClass("hide");         //hiện span được click
+                } else {
+                    check.addClass("hide").removeClass("show");         //ẩn span được click
+                }
+            })
+        })
+    </script>      
+</head>
+
+<body>
+    <ul>
+        <li>menu1
+            <span>span1</span>
+            <span>span1</span>
+        </li>
+        <li>menu2
+            <span>span2</span>   
+            <span>span2</span>
+            <span>span2</span> 
+        </li>
+        <li>menu3
+            <span>span3</span>    
+        </li>
+        <li>menu4
+            <span>span4</span>  
+            <span>span4</span>
+            <span>span4</span>
+        </li>
+    </ul>
+</body>
+</html>

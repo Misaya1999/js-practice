@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>jquery</title>
+    </head>
+    <body>
+        <style type="text/css">
+            .Active{
+                color: white;
+                background-color: red;
+                border-radius: 5px;
+                padding: 10px 0;
+            }
+            .hide{
+                display: none;
+            }
+            p{
+                display: inline-block;
+            }
+                
+        </style>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+        <script>
+            
+            $(document).ready(function(){           //Hàm nên có khi dùng jquery
+                $(".test").click(function(){        //$("Tên class/id").Hành động(function(){.......})
+                    var check = $("span").hasClass("Active")
+                    if(check==true){
+                        $("span").removeClass("Active");
+                    }
+                    else{
+                        $("span").addClass("Active");
+                    }
+                    var check = $("p").hasClass("hide")
+                    
+                    if(check==true){
+                        $("p").removeClass("hide");
+                    }
+                    else{
+                        $("p").addClass("hide");
+                    }
+                })
+                $(".bai2_list li").click(function(){
+                    var check = $(this).hasClass("Active")
+                    if(check==true){
+                        $(this).removeClass("Active");
+                    }
+                    else{
+                        $(this).addClass("Active");
+                    }
+                })
+                $(".bai3 button").click(function(){
+                    var check = $(".bai3 p").hasClass("hide")
+                    if (check==false) {
+                        $(".bai3 p").addClass("hide")
+                    }
+                    else {
+                        $(".bai3 p").removeClass("hide")
+                    }
+                });
+            });
+
+        </script>
+        <div class="bai1">
+        <p>Chào mừng đến với</p><span class= "test"> website của tôi</span>
+        </div>
+        <div class="bai2">
+            <ul class="bai2_list">
+                <li class="dong1">Đây là dòng thứ 1</li>
+                <li class="dong2">Đây là dòng thứ 2</li>
+                <li class="dong3">Đây là dòng thứ 3</li>
+                <li class="dong4">Đây là dòng thứ 4</li>
+            </ul>
+        </div>
+        <div class="bai3">
+            <p id>Chào mừng bạn đến với website của tôi</p>
+            <button>Toggle</button>      <!--Không cần onclick trong button khi dùng jquery -->
+        </div>
+    </body>
+</html>

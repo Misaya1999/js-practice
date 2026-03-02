@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+<body>
+
+  <!-- javascript: ngôn ngữ xu ly trên màn hinh (frontend) -->
+  <script type="text/javascript">
+    
+    // khai báo 1 biến dung từ khoá var 
+    // var x = 1;
+    // var y = 2;
+    // tong = x + y;
+
+    // alert("hien thi thong báo len màn hinh")
+    // console.log(" hien thi thông báo dưới console")
+
+    // biến thì nhiều kiểu: - số, chuỗi, mảng, object, boolear(true/false). số thực
+    // - số (int): 52353
+    // - chuỗi (string): "là doan text năm trong dấu nháy"
+    // .... 
+    // - số và biến thì k đặt trong dấu nháy, vì nó se trở thanh chuỗi
+
+    // console.log(name)
+
+    // console.log("name")
+    // ==, !=, &&, ||, *, /, >,>=,<, <= 
+    // %: chia lấy dư
+
+    // 4 % 2 => 0
+    // 4 % 3 != 0
+    // if(tong % 2 == 0){
+    //   // alert("day la so chẵn")
+    // }else{
+    //   // alert("day la so le")
+    // }
+
+    // if else có thể lồng vào nhau
+    // cho 1 số tự nhiên, viet code kiêm tra:
+    // - nêu số nay > 100, thi kiem tra xem nó la so chẵn hay le
+    // - nêu số nay < 100, thi kiem tra xem nó la so chẵn hay le
+
+    // var n = 5;
+    // if(n > 100){
+
+    //   if(n % 2 == 0){
+    //     alert("so chan > 100")
+    //   }else{
+    //     alert("so le > 100")
+    //   }
+    // }else{
+    //   if(n % 2 == 0){
+    //     alert("so chan < 100")
+    //   }else{
+    //     alert("so le < 100")
+    //   }
+    // }
+
+    // ========================================================
+
+    // var a= 26;
+    // if(a % 2 == 0){
+    //   if(a < 100){
+    //     alert("a là số chẵn và a < 100")}
+    //   else{
+    //     alert("a là số chẵn và a >100")} 
+    // }else{
+    //   if(a < 100){
+    //     alert("a là số lẻ và a < 100")}
+    //   else{
+    //     alert("a là số lẻ và a >100")} 
+    // }
+
+    // ========================================================
+
+    // var b=2105;
+    // if((b % 4 == 0 && b % 100 != 0) || (b % 400 == 0)) {
+    //   alert("b là năm nhuận");
+    // }else{
+    //   alert("b là năm không nhuận");
+    // }
+    // if (b % 2 == 0) {
+    //   alert("b là năm chẵn");
+    // } else {
+    //   alert("b là năm lẻ");
+    // }
+    
+    // ========================================================
+
+    // var color = "đỏ";
+    // if (color == "đỏ") {
+    //   alert("Màu đỏ")
+    // } 
+    // else if (color == "xanh") {
+    //   alert("Màu xanh")
+    // } 
+    // else if (color == "vàng") {
+    //   alert("Màu vàng")
+    // } 
+    // else {
+    //   alert("Màu khác")
+    // }
+
+    // ========================================================
+
+    // var a=2000;
+    // if (a<=1800) {
+    //   alert("Thế kỷ 18")
+    // }
+    // else if (a>1801 && a<=1900) {
+    //   alert("Thế kỷ 19")
+    // } 
+    // else if (a>1901 && a<=2000) {
+    //   alert("Thế kỷ 20")
+    // } 
+    // else {
+    //   alert("Thế kỷ 21")
+    // }
+
+    // ========================================================
+
+    // function number(a,b,c){
+    //   if (a == 1 || b == 1 || c == 1){
+    //   alert ("Loại")
+    //   return;
+    //   }
+    //   if (a < 5 || b < 5 || c < 5){
+    //   alert ("Yếu")
+    //   return;
+    //   }
+    //   sum = a+b+c;
+    //   if (sum < 7) {
+    //     alert("Trung bình")
+    //   }
+    //   else if ( 7 <= sum && sum < 8){
+    //     alert("Khá")
+    //   }
+    //   else{
+    //     alert("Giỏi")
+    //   }
+    // }
+    
+    // ========================================================
+
+    // for (let i = 1; i <= 10; i++) {
+    //   console.log(i);
+    // }
+    // for (let i = 1; i <= 10; i++){
+    //   if (i % 2 != 0) {
+    //     console.log(i);
+    //   } 
+    // }
+    // for (let i = 1; i <= 10; i++){
+    //   if (i < 5) {
+    //     console.log(i);
+    //   } 
+    // }
+    // for (let i = 1; i <= 10; i++) {
+    //   if (i == 6) {
+    //     console.log(i);
+    //   } 
+    // }
+
+    // sum = 0;
+    // for (let i = 1; i <= 10; i++) {
+    //   sum += i;
+    // }
+    // console.log("Tổng là",sum);
+
+    // sum = 0;
+    // n = 11;
+    // for (let i = 1; i <= n; i++) {
+    //   sum += 1/i;
+    // }
+    // console.log("Tổng với n =",n, "là",sum);
+
+    
+    // function sosanh(a,b,c) {
+    //   let max;
+    //   if (b>a && b>c) {
+    //     max = b
+    //   }
+    //   else if (a>b && a>c) {
+    //     max = a
+    //   }
+    //   else {
+    //     max = c
+    //   }
+    //   return max;
+    // }
+    // console.log("Số lớn nhất là:", sosanh(11,7,18));
+
+    // ========================================================
+
+  // - function (hàm)
+      // + tao ham
+      // + goi hàm
+
+    // event(sự kiện): là hành động tác động vào the html
+
+    // tao hàm demo
+    // nhận vào 2 tham số
+    function demo(x,y,z) {
+    
+      if(z==true){
+        tong = x+y;
+        alert(tong)
+      }else{
+        nhan= x * y;
+        alert(nhan)
+      }
+    }
+
+    function tinhSum(a,b){
+        s = 0
+        for (var i = a; i <=b; i++) {
+          s = s+i
+        }
+        alert(s)
+    }
+
+
+    // onchange: khi e thay đổi thi nó chạy
+    function thaydoi() {
+        tong = 5+3;
+        alert(tong)
+    }
+  </script>
+
+
+      <h1>viet 1 sự kiện onclick(click vao the html) thi hàm demo dc goi</h1>
+      <button onclick="demo(4,5, true)">tổng</button>
+      <button onclick="demo(5,6, false)">nhân</button>
+      <button onclick="tinhSum(1,10)">tinh tong tu 1-10</button>
+      <button onclick="tinhSum(20,30)">tinh tong tu 20-30</button>
+
+      <input type="text" onchange="thaydoi()" name="">
+      
+  
+  <!-- xem lai , sau do ap dung làm lai các bai tạp for = cach trên -->
+
+
+  </script>
+
+</body>
+</html>

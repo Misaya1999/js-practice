@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>index2</title>
+    </head>
+    <body>
+        <script>
+
+        var array2 = localStorage.getItem("demo")   //lấy dữ liệu từ localStorage với key là "demo" từ index1
+
+        if(array2){         // chuyển đổi string thành array
+            array2 = JSON.parse(array2)
+            console.log(array2)
+        }
+
+        array2.map((item) => {      //in ra số 9
+            if (item === 9) {
+            console.log(item);  
+            }
+        });
+
+        var array2_1 = [];
+        
+        // for(let i=0; i < array2.length; i++){        //dùng for để lọc ra số < 6
+        //     if(array2[i] < 6){
+        //         array3.push(array2[i]);
+        //     }
+        // }
+
+        array2_1 = array2.filter(num => num < 6);          //dùng filter để lọc ra số < 6 (có thể thay "num" thành bất kỳ tên nào)
+        console.log(array2_1);
+
+        var array2_2 = JSON.stringify(array2_1)   //chuyển đổi array3 thành string
+        localStorage.setItem("demo2", array2_2) //lưu vào localStorage với key là "demo2"
+
+        </script>
+
+    </body>
+</html>

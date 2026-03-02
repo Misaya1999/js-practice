@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Góp ý</title>
+    <style type="text/css">
+        *{
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .comment{
+            width: 600px;
+            border: 1px solid black;
+            margin: 0 auto;
+            height: 420px;
+        }
+        .menu{
+            display: inline-block;
+            width: 100%;
+            padding-top: 10px;
+        }
+        .list{
+            display: flex;
+            flex-direction: column;
+            text-align: right;
+            width: 30%;
+            gap: 15px;
+            float: left;
+        }
+        .info{
+            display: flex;
+            width: 65%;
+            flex-direction: column;
+            float: left;
+            gap: 13px;
+            padding-left: 10px;
+        }
+        h1{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            background-color: green;
+            font-size: 15px;
+            padding: 10px 0;
+        }
+        h3{ 
+            font-size: 15px;
+        }
+        input{
+            width: 140px;
+            float: right;
+        }
+        .button{
+            padding: 290px 0 0 190px;
+        }
+        .send, .exit{
+            padding: 5px 15px;
+            background-color: green;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer; 
+               
+        }
+        .send:hover, .exit:hover {
+            background-color: darkgreen;
+        }
+        p{
+            margin: 10px auto;
+            width: 80%;
+            text-align: center;
+            background-color: red;
+            color: white;
+            font-weight: bold;
+        }
+        
+    </style>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    
+    <script>
+        $(document).ready(function(){
+
+            $("form").submit(function(){
+                
+                var getData1 = $(".name").val();
+                var getData2 = $(".email").val();
+                var getData3 = $(".phoneNumber").val();
+                var getData4 = $(".address").val();
+                var getData5 = $(".title").val();
+                var getData6 = $(".content").val();
+
+                let empty = [];
+
+                if(getData1 === "") empty.push("Họ và tên")
+                if(getData2 === "") empty.push("Địa chỉ email")
+                if(getData3 === "") empty.push("Số điện thoại")
+                if(getData4 === "") empty.push("Địa chỉ nơi cư trú")
+                if(getData5 === "") empty.push("Tiêu đề")
+                if(getData6 === "") empty.push("Nội dung")
+                
+                if (empty.length > 0) {
+                    $("p").text("Vui lòng nhập phần "+ empty.join(", "));  
+                } else {
+                    alert("Cảm ơn bạn đã góp ý");
+                    return true;
+                }
+                return false;
+            })
+        })
+        function closeWeb(){
+                alert("Bạn đã tắt bảng góp ý")
+            }
+
+    </script>   
+</head>
+<body> 
+
+<div class="comment">    
+    <h1>GÓP Ý - LIÊN HỆ VỚI YOUTUBE</h1>
+    <form action="https://www.youtube.com" target="_blank">
+        <div class="menu">   
+            <div class="list">
+                <h3>Họ và tên</h3>
+                <h3>Địa chỉ email</h3>
+                <h3>Số điện thoại</h3>
+                <h3>Địa chỉ nơi cư trú</h3>
+                <h3>Tiêu đề</h3>
+                <h3 style="padding-top: 45px;">Nội dung</h3>
+            </div>
+
+            <div class="info">
+                <input class="name" type="text">
+                <input class="email" type="text">
+                <input class="phoneNumber" type="text">
+                <input class="address" type="text" style="width: 386px;">
+                <input class="title" type="text" style="width: 386px;">
+                <textarea class="content" rows="8" cols="50"></textarea>
+            </div>
+            <div class="button">
+                <button class="send" type="submit">GỬI</button>
+                <button class="exit" type="button" onclick="closeWeb()">THOÁT</button>
+            </div>
+        </div>
+        
+        <p class="error"></p>
+    </form>
+</div>  
+
+</body>
+</html>

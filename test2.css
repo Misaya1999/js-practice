@@ -1,0 +1,32 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+.baitapchanle, .baitapnamnhuan, .baitapcolor, .baitaptheki, .baitapkiemtra3so, .baitap1, .compareNumber{
+    display: block;
+    padding: 20px 0;
+    border-bottom: 2px solid black;
+}
+.baitapchanle h3, .baitapnamnhuan h3, .baitapcolor h3, .baitaptheki h3{
+    float: left;
+    margin: 10px;
+}
+.chanle1, .namnhuan1, .color1, .theki1{
+    float: left;
+    margin: 10px 0;
+}
+.chanle2, .namnhuan2, .color2, .theki2{
+    margin: 10px;
+}
+.baitapkiemtra3so_list, .baitap1_list, .biggest{
+    display: flex;
+    gap: 10px;
+    padding: 10px 0;
+}
+.baitapkiemtra3so_list h3:nth-child(1), .baitap1_list h3:nth-child(1),.biggest{
+    padding-left: 10px;
+}
+.sumNumber, .allNumber, .oddNumber, .otherNumber, .otherNumber2{
+    display: block;
+    margin: 0 0 10px 10px;
+}

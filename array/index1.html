@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>index1</title>
+    </head>
+    <body>
+        <script>
+
+            var array1 = [1,2,3,4,5,6,7,8,9,10];
+            console.log(array1);
+
+            var array2 = JSON.stringify(array1)  // chuyển đổi array thành string
+            localStorage.setItem("demo", array2)    // lưu vào localStorage với key là "demo"
+
+        </script>
+
+    </body>
+</html>

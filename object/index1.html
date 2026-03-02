@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>index1</title>
+    </head>
+    <body>
+        <script>
+            var obj1 = {}; // Khai báo một đối tượng rỗng
+            
+            obj1.name = "Tuan Anh"; 
+            obj1.city = "Da Nang"; 
+            obj1.age = 25; 
+            obj1.isStudent = true; 
+
+            console.log(obj1) // in ra đối tượng obj1
+            
+            var obj2 = JSON.stringify(obj1)         // chuyển đổi array thành string
+            localStorage.setItem("demo", obj2)      // lưu vào localStorage với key là "demo"
+
+        </script>
+
+    </body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>index2</title>
+    </head>
+    <body>
+        <script>
+        var obj2 = localStorage.getItem("demo")   //lấy dữ liệu từ localStorage với key là "demo2" từ index2
+
+        if(obj2){         // chuyển đổi string thành object
+            obj2 = JSON.parse(obj2)
+            console.log(obj2)
+        }
+
+        Object.values(obj2).map(function(value, index){   //lấy value của obj2
+            console.log(value)   //in ra value của obj2
+        })
+
+        Object.keys(obj2).map(function(key, index){   //lấy key của obj2
+            console.log(key)   //in ra key của obj2
+        })
+
+        var obj2_1 = {study: "12/12"}
+
+        obj2['study'] = obj2_1   //thêm key study và thuộc tính vào obj2
+        console.log(obj2)   //in ra obj2 sau khi thêm thuộc tính
+
+        var obj3 = JSON.stringify(obj2)  // chuyển đổi array thành string
+        localStorage.setItem("demo2", obj3)     // lưu vào localStorage với key là "demo"
+
+        </script>
+
+    </body>
+</html>

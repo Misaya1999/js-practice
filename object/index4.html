@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>index4</title>
+    </head>
+    <body>
+        <script>
+        var obj4 = localStorage.getItem("demo3")   //lấy dữ liệu từ localStorage với key là "demo3" từ index3
+
+        if(obj4){         // chuyển đổi string thành object
+            obj4 = JSON.parse(obj4)
+            console.log(obj4)
+        }
+
+        Object.values(obj4).map(function(value, index){   //lấy value của obj4
+            console.log(value)   //in ra value của obj4
+        })
+
+        Object.keys(obj4).map(function(key, index){   //lấy value của obj4
+            console.log(key)   //in ra value của obj4
+        })
+        
+        </script>
+    </body>
+</html>

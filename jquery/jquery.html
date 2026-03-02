@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>jquery</title>
+        <style type="text/css">
+          .demo{
+            background-color: red;
+          }
+        </style>
+    </head>
+    <body>
+
+        <!-- jquery: nâng cao javascript, viet code gon hơn, nhanh hơn -->
+      
+        <!-- de lam jquery thi goi viện cua nó vào -->
+      <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+      
+          <script>
+              $(document).ready(function(){
+      
+                // cu phap: $(ten html).ten-ham()
+      
+                // click vao nut button co class add
+                $("button.add").click(function(){
+      
+                //   hide: ẩn đi
+                //   $("h1").hide()
+      
+                  // addClass: thêm 1 class vao the html 
+                  $("h1").addClass("demo")
+                })
+      
+                // click vao nut button co id=remove
+                $("button.remove").click(function(){
+      
+                  // $("h1").show();
+      
+                  // xoa class demo khoi the h1
+                  // $("h1").removeClass("demo")
+      
+                  // hasClass: kiem tra 1 class co trong the html k?
+                  // - neu có thi tra ve TRUE
+                  // - k co thi tra ve FALSE
+      
+                  // Kiem tra the h1 co class DEMO k?
+                  var check = $("h1").hasClass("demo");
+                //   alert(check)
+      
+                  // nêu the h1 co class demo thi xoa demo di
+                  if(check==true){
+                    
+                    $("h1").removeClass("demo")
+                  }else{
+                    $("h1").addClass("demo")
+                  }
+      
+                })
+
+                $(".test2").click(function(){
+                  var link = $(".test1").attr("href");
+                  alert (link);
+                })
+      
+              })
+
+
+      </script>
+
+      <h1>học 1 số hàm jquery cơ bản</h1>
+      
+      <button class="add">add</button>
+      <button class="remove">remove</button>
+
+      <a class="test1" href="https://www.youtube.com/">Youtube</a>
+      <button class="test2">Lấy href</button>
+      </body>
+</html>

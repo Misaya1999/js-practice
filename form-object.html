@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Object Array Example</title>
+</head> 
+<body>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+    <script>
+
+        let objCha = {};
+
+        $(document).ready(function(){
+
+            $("form").submit(function(){
+
+                var useName = $(".useName").val(); 
+                var email = $(".email").val(); 
+
+                let value = true;
+
+                if(useName === ""){
+                    $(".error1").show().text("Vui lòng nhập tài khoản");
+                    value = false;
+                }else{
+                    $(".error1").hide();
+                }
+                if(email === ""){
+                    $(".error2").show().text("Vui lòng nhập email");
+                    value = false;
+                }else{
+                    $(".error2").hide();
+                }
+                if(value){
+                    alert("Bạn đã đăng nhập thành công")
+
+                    let objCon = {
+                        xx: useName,
+                        yy: email
+                    };
+
+                    objCha[useName] = objCon;
+                    localStorage.setItem("userData", JSON.stringify(objCha));
+
+                    console.log(objCha)
+                }
+                return false;
+            })
+        })
+
+    </script>
+
+    <div class="menu"> 
+        <h1>Đăng nhập</h1>
+
+        <form class="form" action="">
+
+            <h2>Tài khoản</h2>
+            <input class="useName" type="text">
+            <p class="error1" style="background-color: red; color: white;"></p>
+
+            <h2>Email</h2>
+            <input class="email" type="text"> 
+            <p class="error2" style="background-color: red; color: white;"></p>
+
+            <button type="submit">Nhập</button> 
+        </form> 
+    </div>
+</body>
+</html>

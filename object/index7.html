@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>index7</title>
+    </head>
+    <body>
+        <script>
+        
+        var obj7 = localStorage.getItem("demo5")   //lấy dữ liệu từ localStorage với key là "demo6" từ index6
+        
+        if(obj7){         // chuyển đổi string thành object
+            obj7 = JSON.parse(obj7)
+            console.log(obj7)
+        }
+
+        var obj7new = {};
+
+        for(var i = 10; i < 20; i++){
+            obj7new[i] = i + 1;
+        }
+        console.log(obj7new)
+
+        let mergeObj = {...obj7, ...obj7new}   //gộp 2 object với nhau
+        console.log(mergeObj)   //in ra object mới
+
+        // let sum = 0;                         //tính tổng bằng for
+        // for(var i = 0; i < 20; i++){
+        //     sum += mergeObj[i]
+        // }
+       
+        Object.values(mergeObj).forEach(function(value){    //tính tổng bằng forEach    
+            sum += value;
+        });     
+        console.log(mergeObj)
+
+        </script>
+    </body>
+</html>

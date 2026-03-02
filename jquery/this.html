@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>this</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        .img_list{
+            list-style-type: none;
+            display: flex;
+        }
+        .img_list img{
+            height: 80px;
+            width: auto;
+            border: 1px solid black;
+        }
+        .main_img{
+            height: 400px;
+            width: 400px;
+            border: 5px solid black;
+        }
+    </style>
+</head>
+<body>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+
+    <script>
+    $(document).ready(function(){
+        $(".sub_img").click(function(){
+            var img_link = $(this).attr("src");    
+            $(".main_img").attr("src", img_link);   
+        })
+    })
+    </script>
+
+    <img class="main_img" src="">
+    <div class="img_list">
+        <img class="sub_img" src="https://png.pngtree.com/png-clipart/20210309/original/pngtree-black-numbers-cool-no.-1-png-image_5894151.jpg">
+        <img class="sub_img" src="https://png.pngtree.com/png-clipart/20210309/original/pngtree-black-number-cool-2-png-image_5894153.jpg">
+        <img class="sub_img" src="https://png.pngtree.com/png-clipart/20210309/original/pngtree-black-number-cool-3-png-image_5894155.jpg">
+        <img class="sub_img" src="https://png.pngtree.com/png-clipart/20210309/original/pngtree-black-number-cartoon-symbol-number-4-png-image_5894297.jpg">
+        <img class="sub_img" src="https://png.pngtree.com/png-clipart/20210309/original/pngtree-black-number-color-cool-no.-5-png-image_5894159.jpg">
+    </div>
+</body>
+
+
+
+
+
+
